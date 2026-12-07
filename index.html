@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102822">
+  <meta name="description" content="从课堂到项目的人工智能应用学习笔记与课程作业：微藻研究、网站部署与 3D 游戏实践。">
+  <title>从课堂到项目 · 人工智能应用学习笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="page-progress" aria-hidden="true"><i id="readProgress"></i></div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>
+          <b>人工智能应用</b>
+          <small>学习笔记 · 项目实践 · 作业</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#map">知识地图</a>
+        <a href="#notes">课堂笔记</a>
+        <a href="#projects">项目案例</a>
+        <a href="#research">研究方向</a>
+        <a href="#assignment">作业</a>
+      </nav>
+      <button id="menuButton" class="menu-button" type="button" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-a" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-b" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">AI APPLICATION · COURSE JOURNAL</p>
+          <h1>从课堂到项目<br><em>人工智能应用</em>学习笔记</h1>
+          <p class="hero-lead">
+            把模型、数据、提示词与智能体放进真实问题里。以微藻培养与土壤阻酸研究为领域背景，以研究网站和 3D 海上田园为实践样本，记录一条从理解 AI 到交付 AI 应用的完整路径。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#notes">阅读课堂笔记</a>
+            <a class="button secondary" href="#assignment">查看课程作业</a>
+          </div>
+          <dl class="hero-meta">
+            <div><dt>课程</dt><dd>人工智能应用</dd></div>
+            <div><dt>专业</dt><dd>资源利用与环境</dd></div>
+            <div><dt>作业类型</dt><dd>个人学习笔记 + 项目实践</dd></div>
+            <div><dt>日期</dt><dd>2026.12</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual" role="img" aria-label="由人、模型、数据与工具组成的人工智能应用关系示意图">
+          <div class="visual-core">
+            <span>AI</span>
+            <small>应用系统</small>
+          </div>
+          <div class="visual-node node-human"><b>人</b><small>提出问题</small></div>
+          <div class="visual-node node-data"><b>数据</b><small>提供证据</small></div>
+          <div class="visual-node node-model"><b>模型</b><small>生成与推理</small></div>
+          <div class="visual-node node-tool"><b>工具</b><small>执行动作</small></div>
+          <svg class="visual-lines" viewBox="0 0 500 500" aria-hidden="true">
+            <circle cx="250" cy="250" r="138"></circle>
+            <circle cx="250" cy="250" r="205"></circle>
+            <path d="M250 43v63M250 394v63M43 250h63M394 250h63"></path>
+            <path d="m104 104 54 54m184 184 54 54M396 104l-54 54M158 342l-54 54"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <span><i>01</i>理解模型边界</span>
+        <span><i>02</i>设计人机协作</span>
+        <span><i>03</i>连接知识与工具</span>
+        <span><i>04</i>评估并交付</span>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="side-rail" aria-label="章节导航">
+        <p>CONTENTS</p>
+        <nav id="chapterNav">
+          <a href="#map">00 · 知识地图</a>
+          <a href="#concepts">01 · 核心概念</a>
+          <a href="#prompt">02 · 提示词工程</a>
+          <a href="#architecture">03 · 应用架构</a>
+          <a href="#rag-agent">04 · RAG 与智能体</a>
+          <a href="#projects">05 · 项目案例</a>
+          <a href="#research">06 · 科研应用</a>
+          <a href="#responsible">07 · 评估与伦理</a>
+          <a href="#assignment">08 · 课程作业</a>
+        </nav>
+        <div class="side-note">
+          <span>阅读提示</span>
+          <p>每节末尾的“课堂记录”是知识摘要；展开自测卡片可复习关键问题。</p>
+        </div>
+      </aside>
+
+      <article class="journal">
+        <section class="chapter intro-chapter" id="map">
+          <header class="chapter-head">
+            <span class="chapter-no">00</span>
+            <div>
+              <p class="chapter-kicker">LEARNING MAP</p>
+              <h2>先建立一张能用来做事的知识地图</h2>
+              <p>人工智能应用不是“会向聊天框提问”这么简单。它包含对模型能力的理解、对领域数据的组织、对人机交互的设计，以及对结果质量与风险的控制。</p>
+            </div>
+          </header>
+
+          <div class="learning-map">
+            <div class="map-column">
+              <span class="map-label">INPUT</span>
+              <div class="map-card">
+                <b>问题与数据</b>
+                <p>研究问题、实验记录、图片、文档、网页与用户需求。</p>
+              </div>
+              <div class="map-card">
+                <b>领域知识</b>
+                <p>微藻培养参数、土壤酸化机理、作物响应与评价指标。</p>
+              </div>
+            </div>
+            <div class="map-arrow" aria-hidden="true">→</div>
+            <div class="map-column">
+              <span class="map-label">PROCESS</span>
+              <div class="map-card accent">
+                <b>人机协作流程</b>
+                <p>任务拆解 → 提示设计 → 检索证据 → 生成结果 → 工具执行 → 反馈修正。</p>
+              </div>
+              <div class="map-card accent">
+                <b>模型与工具</b>
+                <p>大语言模型、图像模型、分类模型、搜索、代码执行与自动化工作流。</p>
+              </div>
+            </div>
+            <div class="map-arrow" aria-hidden="true">→</div>
+            <div class="map-column">
+              <span class="map-label">OUTPUT</span>
+              <div class="map-card">
+                <b>可验证结果</b>
+                <p>研究摘要、数据洞察、交互网站、游戏、报告与可复现实验。</p>
+              </div>
+              <div class="map-card">
+                <b>责任边界</b>
+                <p>来源可追溯、结果可评价、隐私受保护，关键结论由人复核。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lecture-record">
+            <span>课堂记录 00</span>
+            <p>AI 应用的完整链条是“问题定义—数据与知识—模型选择—交互设计—评估部署”。技术只是其中一环，真正决定应用价值的是问题是否清楚、数据是否可靠、结果是否能被人使用。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="concepts">
+          <header class="chapter-head">
+            <span class="chapter-no">01</span>
+            <div>
+              <p class="chapter-kicker">FOUNDATIONS</p>
+              <h2>模型不是知识库，生成也不等于理解</h2>
+              <p>理解 AI、机器学习、深度学习与生成式 AI 的关系，是判断一个任务“适不适合交给模型”的起点。</p>
+            </div>
+          </header>
+
+          <div class="concept-ladder">
+            <div><span>AI</span><b>人工智能</b><p>让机器表现出感知、推理、决策或创造能力的总领域。</p></div>
+            <div><span>ML</span><b>机器学习</b><p>从数据中学习规律，而不是把规则逐条写死。</p></div>
+            <div><span>DL</span><b>深度学习</b><p>使用多层神经网络学习复杂表示，支撑视觉、语音与语言任务。</p></div>
+            <div><span>GAI</span><b>生成式 AI</b><p>根据输入生成文本、图像、音频或代码，强调内容合成与多轮交互。</p></div>
+          </div>
+
+          <div class="two-column">
+            <div class="note-card">
+              <p class="mini-label">一个关键判断</p>
+              <h3>先问任务类型，再问用哪个模型</h3>
+              <ul class="check-list">
+                <li><b>分类</b>：判断样品是否超标、图像是否含目标藻种。</li>
+                <li><b>回归预测</b>：根据光照、氮浓度预测生物量。</li>
+                <li><b>检索问答</b>：从论文与实验记录中定位证据。</li>
+                <li><b>生成创作</b>：撰写研究摘要、界面文案和代码。</li>
+                <li><b>智能体执行</b>：调用计算、文件与部署工具完成多步任务。</li>
+              </ul>
+            </div>
+            <div class="note-card">
+              <p class="mini-label">模型能力的四个边界</p>
+              <h3>看似流畅，不代表事实可靠</h3>
+              <div class="boundary-grid">
+                <span><b>知识截止</b>新事实可能缺失</span>
+                <span><b>幻觉</b>生成合理但错误的内容</span>
+                <span><b>上下文</b>可输入信息有限</span>
+                <span><b>可复现性</b>输出可能随采样变化</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <span>机器学习最小表达</span>
+            <strong>模型 + 数据 + 目标函数 + 优化方法 → 可评价的预测</strong>
+            <p>在真实应用中还要增加数据清洗、训练/验证划分、误差分析和上线后的持续监测。</p>
+          </div>
+
+          <details class="self-check">
+            <summary>自测：为什么“生成一段微藻综述”不能直接当作研究证据？</summary>
+            <p>因为语言模型的目标是生成概率上合理的文本，而不是自动核验事实。研究用途需要检索原始文献、记录引用、检查实验条件，并由研究者判断证据质量。</p>
+          </details>
+
+          <div class="lecture-record">
+            <span>课堂记录 01</span>
+            <p>机器学习的核心是从样本中泛化规律。评价模型时要区分训练误差与泛化误差，并根据任务选择准确率、召回率、F1、均方误差或人工质量评分。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="prompt">
+          <header class="chapter-head">
+            <span class="chapter-no">02</span>
+            <div>
+              <p class="chapter-kicker">PROMPT ENGINEERING</p>
+              <h2>把“帮我写一下”变成可执行的任务规格</h2>
+              <p>高质量提示词本质是一份轻量需求文档：说明角色、目标、上下文、约束、输出格式和验收标准。</p>
+            </div>
+          </header>
+
+          <div class="prompt-framework">
+            <div class="prompt-step"><i>R</i><b>Role</b><span>角色与专业视角</span></div>
+            <div class="prompt-step"><i>T</i><b>Task</b><span>要完成的具体任务</span></div>
+            <div class="prompt-step"><i>C</i><b>Context</b><span>领域背景与已知材料</span></div>
+            <div class="prompt-step"><i>C</i><b>Constraints</b><span>长度、语气、证据边界</span></div>
+            <div class="prompt-step"><i>F</i><b>Format</b><span>表格、JSON、网页或报告</span></div>
+            <div class="prompt-step"><i>E</i><b>Evaluation</b><span>怎样算完成与合格</span></div>
+          </div>
+
+          <div class="compare-block">
+            <article>
+              <span class="tag bad">低效提示</span>
+              <p>“帮我写一下微藻和土壤的研究计划。”</p>
+              <small>目标模糊，缺少对象、阶段、约束和交付形式。</small>
+            </article>
+            <article>
+              <span class="tag good">结构化提示</span>
+              <p>“以资源环境研究生身份，为‘微藻培养与土壤阻酸剂’方向设计三年研究计划。要求包含科学问题、技术路线、年度里程碑、风险与评价指标；用表格呈现；引用尚未核验的内容需标注，不得编造数据。”</p>
+              <small>明确了角色、任务、内容、格式和真实性约束。</small>
+            </article>
+          </div>
+
+          <div class="code-note">
+            <div>
+              <span>可复用提示模板</span>
+              <button id="copyPrompt" type="button">复制模板</button>
+            </div>
+            <pre id="promptTemplate"><code>角色：你是【领域专家 / 教学设计者 / 前端工程师】
+目标：为【目标用户】完成【具体交付物】
+已知材料：【数据、讲义、约束、参考链接】
+工作步骤：先拆解任务，再列出假设，然后产出结果
+质量标准：事实可核验、结构清楚、可直接使用
+输出格式：【Markdown / 表格 / JSON / HTML】
+限制：不得编造来源；不确定处明确说明</code></pre>
+          </div>
+
+          <div class="lecture-record">
+            <span>课堂记录 02</span>
+            <p>提示词优化不是堆叠形容词，而是减少歧义。结构化提示、示例、分步思考要求与输出模式可以提升稳定性，但最终仍需通过测试样本验证。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="architecture">
+          <header class="chapter-head">
+            <span class="chapter-no">03</span>
+            <div>
+              <p class="chapter-kicker">SYSTEM DESIGN</p>
+              <h2>从一次对话，走向一条可靠的系统流水线</h2>
+              <p>真正的 AI 应用通常不是“页面 + 模型 API”这么简单，而是数据、提示、模型、工具、缓存、评估和部署共同组成的系统。</p>
+            </div>
+          </header>
+
+          <div class="architecture-flow">
+            <div><i>1</i><b>用户输入</b><span>目标、文件、参数</span></div>
+            <div><i>2</i><b>任务编排</b><span>拆解、校验、路由</span></div>
+            <div><i>3</i><b>上下文</b><span>检索、数据库、历史</span></div>
+            <div><i>4</i><b>模型层</b><span>理解、生成、判断</span></div>
+            <div><i>5</i><b>工具层</b><span>代码、搜索、部署</span></div>
+            <div><i>6</i><b>质量门</b><span>规则、人工、回放</span></div>
+            <div><i>7</i><b>结果</b><span>网页、报告、动作</span></div>
+          </div>
+
+          <div class="two-column">
+            <div class="note-card">
+              <p class="mini-label">上下文工程</p>
+              <h3>把“正确的信息”送到模型面前</h3>
+              <p>上下文不是越多越好。需要选择与任务最相关的片段，控制长度，保留来源，并对冲突信息进行标记。检索到的材料应带有时间、出处与适用范围。</p>
+            </div>
+            <div class="note-card">
+              <p class="mini-label">工具调用</p>
+              <h3>让模型从“说”走向“做”</h3>
+              <p>模型可以生成代码、调用搜索、写入文件或触发部署，但工具越大，权限与验证越重要。执行前应检查目标，执行后应读取真实结果，而不是假定成功。</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <b>项目证据：</b>本次 3D 游戏交付没有依赖“模型说完成了”，而是实际检查网页截图、用自动化流程跑通采集、建房、种植、浇水和收获，并读取保存状态确认交互结果。
+          </div>
+
+          <div class="lecture-record">
+            <span>课堂记录 03</span>
+            <p>AI 应用需要评价闭环。离线指标只能说明部分质量，上线后还要监测失败案例、响应延迟、成本、用户反馈与安全事件。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="rag-agent">
+          <header class="chapter-head">
+            <span class="chapter-no">04</span>
+            <div>
+              <p class="chapter-kicker">RAG & AGENTS</p>
+              <h2>让模型有资料可查，也有工具可用</h2>
+              <p>检索增强生成（RAG）解决“依据在哪里”，智能体（Agent）解决“下一步做什么”。两者结合，才能支撑面向研究的长期助手。</p>
+            </div>
+          </header>
+
+          <div class="rag-diagram">
+            <div class="rag-source">
+              <span>知识源</span>
+              <b>论文 · 实验记录 · 教材 · 网页</b>
+            </div>
+            <div class="rag-arrow">切分与索引 → 检索 → 重排 → 生成并引用</div>
+            <div class="rag-answer">
+              <span>回答</span>
+              <b>结论 + 证据 + 不确定性</b>
+            </div>
+          </div>
+
+          <div class="agent-grid">
+            <article>
+              <span>01</span>
+              <h3>规划</h3>
+              <p>把“完成研究网站”拆成内容架构、视觉、代码、测试和部署。</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>行动</h3>
+              <p>调用文件、浏览器、终端和 GitHub 等工具，执行真实操作。</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>观察</h3>
+              <p>读取运行结果、错误信息、截图和仓库状态，判断是否继续。</p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>反思</h3>
+              <p>发现画面不清楚时调整布局，发现部署失败时更换路径。</p>
+            </article>
+          </div>
+
+          <div class="note-card wide-card">
+            <p class="mini-label">智能体设计原则</p>
+            <h3>能力越强，边界越要清楚</h3>
+            <div class="principle-row">
+              <span><b>最小权限</b>只给完成任务所需的工具和范围</span>
+              <span><b>可观察</b>关键动作和结果要能检查</span>
+              <span><b>可撤销</b>高风险操作先确认，优先可恢复方案</span>
+              <span><b>人类负责</b>最终事实、伦理与公开发布由人确认</span>
+            </div>
+          </div>
+
+          <div class="lecture-record">
+            <span>课堂记录 04</span>
+            <p>RAG 的评价应分别考察检索质量与生成质量；智能体的评价应考察任务完成率、步骤效率、工具使用正确率、异常恢复能力以及权限边界。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="projects">
+          <header class="chapter-head">
+            <span class="chapter-no">05</span>
+            <div>
+              <p class="chapter-kicker">PROJECT EVIDENCE</p>
+              <h2>两个项目，三种 AI 应用能力</h2>
+              <p>研究网站验证“知识结构化与表达”，3D 游戏验证“复杂代码生成、交互设计与自动化测试”，部署则验证“从生成到交付”。</p>
+            </div>
+          </header>
+
+          <div class="project-cases">
+            <article class="project-case">
+              <div class="project-top">
+                <span>CASE 01</span>
+                <b>微藻培养与土壤阻酸研究网站</b>
+              </div>
+              <p>面向资源利用与环境方向的研究主页，将背景、研究方向、三年计划、技术路线与预期成果组织成公开可访问的网页。</p>
+              <ul>
+                <li><b>AI 参与：</b>研究问题结构化、页面信息架构、视觉与代码生成、文案改写。</li>
+                <li><b>人的判断：</b>确定科学问题、检查技术路线是否符合真实课题、补充个人信息。</li>
+                <li><b>应用价值：</b>把零散想法转化为可交流、可展示、可持续更新的数字研究档案。</li>
+              </ul>
+              <a href="https://awww1233.github.io/microalgae-soil-research/" target="_blank" rel="noopener">访问研究网站 <span>↗</span></a>
+            </article>
+
+            <article class="project-case featured">
+              <div class="project-top">
+                <span>CASE 02</span>
+                <b>潮汐一隅 · 3D 海上田园</b>
+              </div>
+              <p>一个无需安装、可在浏览器直接游玩的海上荒岛模拟游戏，包含采集、建造、开垦、播种、浇水、生长、收获与昼夜系统。</p>
+              <ul>
+                <li><b>AI 参与：</b>场景设计、透视投影渲染、交互状态机、响应式 UI 与自动化验证脚本。</li>
+                <li><b>人的判断：</b>挑选玩法、确认视觉质量、决定公开范围、检查运行结果。</li>
+                <li><b>应用价值：</b>把“内容生成”推进到可玩的软件系统，展示 AI 辅助复杂交付的边界。</li>
+              </ul>
+              <a href="https://awww1233.github.io/microalgae-soil-research/game/" target="_blank" rel="noopener">进入小岛游戏 <span>↗</span></a>
+            </article>
+          </div>
+
+          <div class="project-takeaway">
+            <span>复盘结论</span>
+            <p>AI 最有价值的地方不是一次生成全部答案，而是帮助人完成长流程：提出方案、编写代码、发现错误、检查结果、迭代交付。人仍然负责目标与验收。</p>
+          </div>
+
+          <div class="lecture-record">
+            <span>课堂记录 05</span>
+            <p>项目型 AI 应用应保留过程证据：输入材料、关键提示、版本记录、测试结果和最终部署地址。这样才能评价工具贡献，也能支撑后续复现。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="research">
+          <header class="chapter-head">
+            <span class="chapter-no">06</span>
+            <div>
+              <p class="chapter-kicker">AI FOR RESEARCH</p>
+              <h2>把 AI 放回微藻与土壤研究的问题现场</h2>
+              <p>领域研究中的 AI 不应替代科学判断，而应承担文献梳理、参数预测、图像计数、实验记录整理和方案比较等可验证任务。</p>
+            </div>
+          </header>
+
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr>
+                  <th>研究任务</th>
+                  <th>AI 方法</th>
+                  <th>需要的输入</th>
+                  <th>怎样验证</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>微藻生长预测</td>
+                  <td>回归模型、时间序列</td>
+                  <td>光照、温度、pH、营养盐、OD/生物量</td>
+                  <td>留出实验批次；MAE/R²；检查外推边界</td>
+                </tr>
+                <tr>
+                  <td>显微图像计数</td>
+                  <td>目标检测、图像分割</td>
+                  <td>标注图像、放大倍数、藻种信息</td>
+                  <td>与人工计数比较；IoU；漏检率</td>
+                </tr>
+                <tr>
+                  <td>阻酸剂性能筛选</td>
+                  <td>分类、回归、贝叶斯优化</td>
+                  <td>材料配方、比表面积、pH 缓冲曲线</td>
+                  <td>交叉验证；真实培养/土壤实验复核</td>
+                </tr>
+                <tr>
+                  <td>文献证据整理</td>
+                  <td>语义检索、文本分类、RAG</td>
+                  <td>论文全文、元数据、研究范围</td>
+                  <td>引用回溯；人工核对结论与条件</td>
+                </tr>
+                <tr>
+                  <td>实验记录助手</td>
+                  <td>结构化抽取、异常检测</td>
+                  <td>纸质记录照片、仪器导出表</td>
+                  <td>模板一致性；人工抽检；审计日志</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="research-idea">
+            <div>
+              <span>课程作业延伸构想</span>
+              <h3>“藻壤智研”研究助手</h3>
+              <p>面向微藻培养与土壤阻酸课题，支持上传论文与实验表格，按证据回答问题；将培养参数转换为可视化趋势；自动比较阻酸剂配方并标记超出数据范围的预测。</p>
+            </div>
+            <ol>
+              <li>建立带 DOI 与实验批次的领域知识库。</li>
+              <li>为生长预测、图像计数和文献问答分别建立评价集。</li>
+              <li>用 RAG 输出带来源的结论，用规则拦截高风险建议。</li>
+              <li>先在课程项目与公开数据中验证，再进入真实实验。</li>
+            </ol>
+          </div>
+
+          <div class="lecture-record">
+            <span>课堂记录 06</span>
+            <p>科学领域应用要特别关注数据泄漏、批次效应、分布漂移与因果混淆。模型预测能力不能替代实验验证，只应帮助研究者缩小搜索空间和发现异常。</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="responsible">
+          <header class="chapter-head">
+            <span class="chapter-no">07</span>
+            <div>
+              <p class="chapter-kicker">EVALUATION & RESPONSIBILITY</p>
+              <h2>“看起来不错”不是验收标准</h2>
+              <p>AI 应用的质量至少同时包括事实正确、任务完成、用户体验、运行成本与风险可控。公开发布还应考虑版权、隐私与可访问性。</p>
+            </div>
+          </header>
+
+          <div class="evaluation-grid">
+            <article><span>01</span><h3>正确性</h3><p>结论是否能由材料支持？数字、引用和代码是否正确？</p></article>
+            <article><span>02</span><h3>鲁棒性</h3><p>输入缺失、格式变化或长上下文时，系统是否仍能处理？</p></article>
+            <article><span>03</span><h3>一致性</h3><p>同一任务在多次运行中是否保持可接受的质量底线？</p></article>
+            <article><span>04</span><h3>可用性</h3><p>用户能否理解状态、撤销错误，并在手机与桌面上完成操作？</p></article>
+            <article><span>05</span><h3>成本</h3><p>延迟、模型调用、存储、人工审核是否在合理范围内？</p></article>
+            <article><span>06</span><h3>安全性</h3><p>权限是否最小化？敏感信息、外部发布与工具执行是否受控？</p></article>
+          </div>
+
+          <div class="risk-list">
+            <div><b>隐私</b><span>不把未公开实验数据、账号令牌或个人身份信息上传到无关服务。</span></div>
+            <div><b>版权</b><span>引用图像、字体、论文内容时核对授权，公开发布前由作者确认。</span></div>
+            <div><b>偏见</b><span>数据覆盖不同藻种、土壤类型与培养条件，避免模型只在单一场景有效。</span></div>
+            <div><b>责任</b><span>实验、生产与治理建议必须由领域专家复核，AI 结果作为辅助证据。</span></div>
+          </div>
+
+          <details class="self-check">
+            <summary>自测：为什么“测试了 10 个提示都正常”仍不足以证明应用可靠？</summary>
+            <p>因为样本可能过于相似，且未覆盖边界情况。需要按风险设计评价集，包含正常、困难、对抗和缺失输入，并记录失败类型与人工复核结果。</p>
+          </details>
+
+          <div class="lecture-record">
+            <span>课堂记录 07</span>
+            <p>负责任的人工智能强调人的最终控制权、透明度、公平性、隐私保护与可追责。面向科研时，还应维护数据来源、模型版本和实验过程的审计链。</p>
+          </div>
+        </section>
+
+        <section class="chapter assignment-chapter" id="assignment">
+          <header class="chapter-head">
+            <span class="chapter-no">08</span>
+            <div>
+              <p class="chapter-kicker">COURSE ASSIGNMENT</p>
+              <h2>课程作业：人工智能应用学习总结与项目实践</h2>
+              <p>本页可作为个人课程作业的在线版。配套 Markdown 保留完整文字稿，便于提交或继续修改。</p>
+            </div>
+          </header>
+
+          <div class="assignment-cover">
+            <div class="cover-mark">AI<span>应用</span></div>
+            <dl>
+              <div><dt>题目</dt><dd>从课堂到项目：人工智能应用学习总结与研究实践</dd></div>
+              <div><dt>作者</dt><dd>awww1233 · 资源利用与环境方向研究生</dd></div>
+              <div><dt>课程</dt><dd>人工智能应用</dd></div>
+              <div><dt>提交形式</dt><dd>GitHub 公共仓库 + GitHub Pages</dd></div>
+              <div><dt>日期</dt><dd>2026 年 12 月 7 日</dd></div>
+            </dl>
+          </div>
+
+          <div class="assignment-summary">
+            <h3>摘要</h3>
+            <p>
+              本文围绕人工智能应用课程中的模型认知、提示词工程、系统架构、检索增强生成、智能体、评估与伦理等知识进行梳理，并结合“微藻培养与土壤阻酸剂研究网站”和“潮汐一隅 3D 海上田园游戏”两个项目，分析生成式人工智能如何参与科研表达与软件交付。实践表明，AI 能显著缩短从想法到原型的路径，但应用质量仍取决于问题定义、领域数据、真实运行验证和人的最终判断。
+            </p>
+          </div>
+
+          <div class="assignment-blocks">
+            <article>
+              <span>一、学习收获</span>
+              <p>从“会使用工具”转向“能够设计可评价的人机协作流程”：先界定任务与边界，再选择模型和工具，最后用真实样本验证。</p>
+            </article>
+            <article>
+              <span>二、项目实践</span>
+              <p>研究网站强化了知识组织与公开交流；3D 游戏强化了状态管理、交互设计和自动化检验；GitHub Pages 强化了部署与可访问性。</p>
+            </article>
+            <article>
+              <span>三、领域结合</span>
+              <p>未来可将 RAG、图像识别与预测模型用于微藻文献检索、显微计数、培养参数预测和阻酸剂方案筛选。</p>
+            </article>
+            <article>
+              <span>四、反思</span>
+              <p>生成速度不是质量保证。科学应用必须保留来源、报告不确定性、控制工具权限，并通过实验或人工审核验证关键结论。</p>
+            </article>
+          </div>
+
+          <div class="assignment-links">
+            <a href="assignments/ai-application-course-assignment.md">下载作业 Markdown <span>↓</span></a>
+            <a href="notes/ai-application-course-notes.md">下载课堂笔记 Markdown <span>↓</span></a>
+            <a href="https://github.com/awww1233/ai-application-research-journal" target="_blank" rel="noopener">查看 GitHub 仓库 <span>↗</span></a>
+          </div>
+
+          <div class="closing">
+            <p>“好的 AI 应用，不是让人退出判断，而是让人把判断放在更关键的位置。”</p>
+            <span>END OF COURSE JOURNAL · 2026</span>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <b>从课堂到项目 · 人工智能应用学习笔记</b>
+      <p>资源利用与环境方向研究生课程作业 · 使用 GitHub Pages 发布</p>
+    </div>
+    <nav aria-label="页脚导航">
+      <a href="#top">返回顶部</a>
+      <a href="https://github.com/awww1233/ai-application-research-journal" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://awww1233.github.io/microalgae-soil-research/" target="_blank" rel="noopener">研究网站</a>
+    </nav>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
