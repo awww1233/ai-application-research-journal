@@ -1,2 +1,62 @@
-# ai-application-research-journal
-人工智能应用课程学习笔记、微藻研究项目实践与课程作业
+# 从课堂到项目：人工智能应用学习笔记
+
+这是一个面向个人课程学习与作业提交的公开知识仓库，整理“人工智能应用”课程中的核心知识，并结合资源利用与环境方向的研究项目进行分析。
+
+## 在线访问
+
+- 学习笔记网站：<https://awww1233.github.io/ai-application-research-journal/>
+- 微藻培养与土壤阻酸研究网站：<https://awww1233.github.io/microalgae-soil-research/>
+- 3D 海上田园游戏：<https://awww1233.github.io/microalgae-soil-research/game/>
+
+## 仓库内容
+
+```text
+ai-application-research-journal/
+├── index.html                                  # 在线学习笔记与作业封面
+├── styles.css                                  # 网站样式
+├── app.js                                      # 阅读进度、章节导航、复制提示词
+├── notes/
+│   └── ai-application-course-notes.md          # 完整课堂知识框架与学习记录
+└── assignments/
+    └── ai-application-course-assignment.md     # 可直接提交的课程作业
+```
+
+## 学习主题
+
+1. 人工智能、机器学习、深度学习和生成式 AI 的关系
+2. 任务定义、数据集划分、模型评价与泛化
+3. 结构化提示词、上下文工程与人机协作
+4. AI 应用系统架构、RAG 与智能体工作流
+5. 面向科研的文献检索、图像识别与预测建模
+6. 事实核验、隐私、版权、偏见、责任与部署
+7. 研究网站与 3D 游戏项目的完整复盘
+
+## 课程作业
+
+作业题目：**从课堂到项目：人工智能应用学习总结与研究实践**
+
+- 在线版本：打开仓库首页的“课程作业”章节
+- Markdown 版本：[assignments/ai-application-course-assignment.md](assignments/ai-application-course-assignment.md)
+- 课堂笔记：[notes/ai-application-course-notes.md](notes/ai-application-course-notes.md)
+
+## 说明
+
+本仓库未提供具体教师讲义，因此笔记依据本次人工智能应用课程的主要知识框架和学习实践进行整理。若课程有指定教材、教师课件或章节编号，可继续在 Markdown 文件中补充。
+
+## 本地预览
+
+这是一个纯静态网站，直接打开 `index.html` 即可。也可以在当前目录运行：
+
+```bash
+python -m http.server 8000
+```
+
+然后访问 `http://localhost:8000`。
+
+## 发布方式
+
+GitHub Pages 使用 `main` 分支根目录部署。
+
+## 作者
+
+资源利用与环境方向研究生 · GitHub: [@awww1233](https://github.com/awww1233)
