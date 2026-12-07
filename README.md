@@ -7,6 +7,10 @@
 - 学习笔记网站：<https://awww1233.github.io/ai-application-research-journal/>
 - 微藻培养与土壤阻酸研究网站：<https://awww1233.github.io/microalgae-soil-research/>
 - 3D 海上田园游戏：<https://awww1233.github.io/microalgae-soil-research/game/>
+- AI 笔记站内研究主页：<https://awww1233.github.io/ai-application-research-journal/research/>
+- AI 笔记站内游戏页面：<https://awww1233.github.io/ai-application-research-journal/game/>
+
+原始外部链接也保存在 [LINKS.md](LINKS.md) 中，并可从笔记网站的“项目案例”和“链接存档”区域打开。
 
 ## 仓库内容
 
@@ -17,6 +21,8 @@ ai-application-research-journal/
 ├── app.js                                      # 阅读进度、章节导航、复制提示词
 ├── notes/
 │   └── ai-application-course-notes.md          # 完整课堂知识框架与学习记录
+├── research/                                   # 并入笔记站的完整研究主页副本
+├── game/                                       # 并入笔记站的可玩 3D 游戏副本
 └── assignments/
     └── ai-application-course-assignment.md     # 可直接提交的课程作业
 ```
