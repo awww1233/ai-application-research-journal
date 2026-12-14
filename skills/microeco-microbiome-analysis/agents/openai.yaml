@@ -1,0 +1,4 @@
+interface:
+  display_name: "microeco Microbiome Analysis"
+  short_description: "Analyze microalgae and acid-soil microbiome data with microeco"
+  default_prompt: "Use $microeco-microbiome-analysis to preprocess and analyze my microalgae/soil acidifier amplicon data and report conclusions."
