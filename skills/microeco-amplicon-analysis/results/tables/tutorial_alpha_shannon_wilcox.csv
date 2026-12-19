@@ -1,0 +1,4 @@
+"Comparison","Measure","Method","Group","P.unadj","P.adj","log2FoldChange","Significance"
+"IW - CW","Shannon","Wilcoxon Rank Sum Test","IW",0.467066003397703,0.467066003397703,0.015948124907019,"ns"
+"IW - TW","Shannon","Wilcoxon Rank Sum Test","IW",0.365876809704469,0.467066003397703,0.000175238287541471,"ns"
+"CW - TW","Shannon","Wilcoxon Rank Sum Test","TW",0.218756532786529,0.467066003397703,-0.0157728866194773,"ns"

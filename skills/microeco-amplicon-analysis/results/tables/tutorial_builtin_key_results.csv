@@ -1,0 +1,7 @@
+﻿Result,Value
+Tutorial built-in dataset,90 samples x 404 features
+Alpha Shannon Wilcoxon,"comparisons p.adj 0.467, 0.467, 0.467 (all ns)"
+PERMANOVA Group (Bray-Curtis),"R2=0.233, F=13.216, p=0.001"
+LEfSe at Genus level,65 significant genera (89 retained after filtering)
+Environment correlation,760 taxon-environment tests; 185 p<0.05; 111 FDR-adjusted p<0.05
+"Network (Spearman, filter_thres=0.001, p<0.05, |r|>=0.6)",139 nodes; 447 edges; 16 modules; average degree 6.432; average path length 2.062; clustering 0.540; density 0.0466; modularity 0.613

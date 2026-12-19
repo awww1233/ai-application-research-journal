@@ -1,0 +1,22 @@
+﻿comparison,method,significant_rows,unique_significant_taxa
+Fertilization (3 groups),ALDEx2_kw,312,312
+Fertilization (3 groups),ALDEx2_t,252,199
+Fertilization (3 groups),ancombc2,127,78
+Fertilization (3 groups),DESeq2,455,294
+Fertilization (3 groups),edgeR,396,262
+Fertilization (3 groups),linda,536,347
+Fertilization (3 groups),maaslin,390,267
+Fertilization (3 groups),metagenomeSeq,368,241
+Fertilization (3 groups),wilcox_GMPR,715,408
+Fertilization (3 groups),wilcox_Wrench,643,390
+Cropping (2 groups),ALDEx2_kw,0,0
+Cropping (2 groups),ALDEx2_t,0,0
+Cropping (2 groups),ancombc2,3,3
+Cropping (2 groups),DESeq2,0,0
+Cropping (2 groups),edgeR,0,0
+Cropping (2 groups),linda,1,1
+Cropping (2 groups),maaslin,0,0
+Cropping (2 groups),metagenomeSeq,0,0
+Cropping (2 groups),metastat,0,0
+Cropping (2 groups),wilcox_GMPR,1,1
+Cropping (2 groups),wilcox_Wrench,2,2

@@ -1,0 +1,5 @@
+﻿Task,Performance,Kappa,Details
+ASV classification / Cropping,70.83%,0.417,17 test samples; 135 features
+Genus classification / Cropping,58.33%,0.167,24 test samples; 5 Boruta-selected features
+Genus classification / Fertilization,91.67%,0.875,24 test samples; 75 Boruta-selected features
+Genus regression / pH,RMSE 0.1512; R2 0.5052; MAE 0.1372,,random forest; 24 test samples

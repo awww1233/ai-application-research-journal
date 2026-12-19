@@ -1,0 +1,23 @@
+﻿Stage,Action,Status
+Environment,R 4.6.2; microeco 2.5.0; file2meco 0.9.1,OK
+Protocol Step2,"QIIME2 .qza import; 90 samples x 33,079 features",OK
+Protocol Step3,"Kingdom filter; mitochondria/chloroplast filtering; 33,018 features remain",OK
+Protocol Step4,10 normalization methods; all output objects written,OK (DESeq2/Wrench warnings recorded)
+Protocol Step5-6,Core taxa and Venn/intersection,OK
+Protocol Step7,Rarefaction curves and alpha-diversity metrics,OK
+Protocol Step8,"Alpha-diversity tests: Wilcox, ANOVA, KW-Dunn, LM, LME",OK
+Protocol Step9,Alpha diversity × environment correlation,OK
+Protocol Step10,"Beta diversity, ordination, PERMANOVA, ANOSIM, PERMDISP",OK
+Protocol Step11,"dbRDA/RDA/CCA, Mantel and environmental fitting",OK
+Protocol Step12,ASV differential abundance across methods,OK after maaslin3 plot workaround; all expected method outputs written
+Protocol Step13,Cross-method differential-taxa intersection and composition,OK
+Protocol Step14,"High-level differential abundance: LEfSe, Wilcox, ANOVA, KW-Dunn, GLMM-beta, LM/LME",OK (model warnings recorded)
+Protocol Step15,Differential taxa × environment correlation,OK
+Protocol Step19,ASV random-forest classification and ROC/PR/importance,OK
+Protocol Step20,Genus classification (Cropping and Fertilization) with Boruta,OK
+Protocol Step21,Multi-model classification performance comparison,OK
+Protocol Step22,Genus random-forest regression for pH,OK
+Protocol Steps16-18,Optional SparseDOSSA2 simulation benchmark,"NOT COMPLETED; optional benchmark, excluded from conclusions"
+Tutorial built-in dataset,"Composition, alpha, beta, PERMANOVA, LEfSe, environment correlation, network",OK
+Tutorial mt_rarefied comparison,Alpha metrics and PERMANOVA compared with rendered official tutorial,OK; minor version/RNG drift
+Tutorial LEfSe comparison,Top-5 taxa compared with official Files/res_lefse.csv,"OK; top-5 set identical, order and values slightly drift"

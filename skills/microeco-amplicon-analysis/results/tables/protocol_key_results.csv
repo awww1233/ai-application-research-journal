@@ -1,0 +1,14 @@
+﻿Result,Value
+Protocol example input,"90 samples; 33,079 features after import; 33,018 after filtering"
+Protocol read depth,"26,801-193,925 reads/sample"
+"Core taxa (occurrence >=50%, mean relative abundance >=0.05%)",Bulk soil 437; Rhizosphere 386; Endophyte 126
+Alpha diversity (rarefied),"Shannon mean 5.439, range 1.563-7.241; Coverage mean 0.986"
+"PERMANOVA one-way (rhizosphere, Group)","R2=0.432, F=3.650, p=0.001"
+PERMANOVA two-way (rhizosphere),Cropping R2=0.045 p=0.034; Fertilization R2=0.310 p=0.001; interaction R2=0.077 p=0.034
+PERMDISP (rhizosphere Group),"F=0.554, p=0.734"
+"Differential abundance (3-group ASV, significant unique taxa)","ALDEx2_kw 312; ALDEx2_t 199; ancombc2 78; DESeq2 294; edgeR 262; linda 347; maaslin 267; metagenomeSeq 241; GMPR+Wilcox 408; Wrench+Wilcox 390 (unique significant ASVs, Fertilization 3-group)"
+Environment correlations (Step15),507 taxon-environment tests; 176 p<0.05; 102 FDR-adjusted p<0.05
+ML ASV classification (Cropping),"Accuracy 70.83%, Kappa 0.417, 17 test samples"
+ML Genus classification (Cropping),"Accuracy 58.33%, Kappa 0.167, 24 test samples; Boruta selected 5 features"
+ML Genus classification (Fertilization),"Accuracy 91.67%, Kappa 0.875, 24 test samples; Boruta selected 75 features"
+ML Genus regression (pH),"RMSE 0.1512, R2 0.5052, MAE 0.1372"

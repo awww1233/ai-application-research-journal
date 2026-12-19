@@ -1,0 +1,7 @@
+sink("C:/Users/lenovo/Documents/Codex/2026-12-19/word-2/outputs/microeco_repro_summary/sessionInfo.txt")
+print(sessionInfo())
+sink()
+pkgs <- c('microeco','file2meco','microbiome','phyloseq','vegan','GUniFrac','DESeq2','edgeR','ALDEx2','ANCOMBC','maaslin3','MicrobiomeStat','metagenomeSeq','glmmTMB','caret','randomForest','Boruta','rfPermute','igraph','ggplot2','cowplot','ggpubr')
+v <- data.frame(package=pkgs, version=sapply(pkgs, function(x) if(requireNamespace(x, quietly=TRUE)) as.character(packageVersion(x)) else NA_character_))
+write.csv(v, "C:/Users/lenovo/Documents/Codex/2026-12-19/word-2/outputs/microeco_repro_summary/package_versions.csv", row.names=FALSE)
+cat('SESSION_INFO_OK\n')

@@ -1,0 +1,8 @@
+suppressPackageStartupMessages({library(microeco); library(magrittr); library(ggplot2)})
+data(dataset)
+set.seed(123)
+dataset$cal_betadiv(method = "bray")
+t1 <- trans_beta$new(dataset = dataset, group = "Group", measure = "bray")
+t1$cal_manova(manova_all = TRUE)
+write.csv(t1$res_manova, "Output/tutorial_builtin_repro/beta_permanova_group.csv", row.names=FALSE)
+cat('DATASET_PERMANOVA_OK\n')
