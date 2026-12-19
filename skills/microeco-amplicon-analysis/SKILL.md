@@ -34,7 +34,6 @@ Read [references/official_source_map.md](references/official_source_map.md) befo
 - Official Protocol requirement: **R >= 4.4.0**, `microeco >= 2.4.0`, `file2meco >= 0.9.0`.
 - Cloned `microeco` package source is version 2.5.1; cloned `file2meco` source is version 1.0.0.
 - The tutorial README states it was written and tested with `microeco` 2.4.0 and is generally compatible with 2.5.0. Record the actual installed versions before running a project.
-- A self-contained reproduction report with embedded figures and official-document comparisons is available at [REPRODUCTION_REPORT.html](REPRODUCTION_REPORT.html).
 
 ## Project workflow
 
@@ -96,3 +95,28 @@ At minimum, produce:
 7. a conclusion section separating **supported findings**, **suggestive findings**, **unsupported claims**, and **next validation experiments**.
 
 For the detailed official workflow, read [references/amplicon_workflow.md](references/amplicon_workflow.md).
+
+
+## Repository additions (this delivery)
+
+The following folders were added when the skill was published to GitHub Pages
+(`awww1233/ai-application-research-journal`):
+
+| Path | Content |
+|---|---|
+| `code/` | R scripts that were actually executed (tutorial built-in dataset + protocol Step files) |
+| `code/protocol_run_Rcode/` | the protocol Step scripts as run in this environment |
+| `records/` | `run_manifest.csv`, `package_versions.csv`, `sessionInfo.txt` |
+| `results/figures/` | the 14 key figures (tutorial + protocol) |
+| `results/tables/` | 24 result tables (alpha diversity, PERMANOVA, differential abundance, environment, ML) |
+| `results/README_复现报告.md` | the human-readable reproduction report (Markdown) |
+| `REPRODUCTION_REPORT.html` | the self-contained offline report (all figures embedded) |
+
+The online version of the report, with table filtering and click-to-zoom figures,
+is published at:
+
+<https://awww1233.github.io/ai-application-research-journal/amplicon/>
+
+Scope reminder: the run above is a **method reproduction on official example
+data**. It is not evidence about a real microalgae cultivation × soil acidifier
+experiment. The same workflow can be applied to real 16S/ITS data when available.
