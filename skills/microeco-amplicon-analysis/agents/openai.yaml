@@ -1,0 +1,4 @@
+interface:
+  display_name: "microeco Amplicon Analysis"
+  short_description: "Official microeco workflow for 16S/ITS microbiome projects"
+  default_prompt: "Use $microeco-amplicon-analysis to analyze my microalgae cultivation and soil acidifier 16S/ITS amplicon data using the official microeco workflow."

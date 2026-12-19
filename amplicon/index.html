@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102822">
+  <meta name="description" content="microeco 扩增子分析官方示例复现：技能定义、执行流程、与官方文档的量化比对，以及在线可交互查看的图表。">
+  <title>microeco 扩增子分析复现 · 在线报告</title>
+  <link rel="stylesheet" href="site.css">
+<style>
+  .rm-wrap { display:grid; grid-template-columns:250px minmax(0,1fr); gap:24px; align-items:start; }
+  .rm-toc { position:sticky; top:86px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.62); padding:14px 12px; max-height:calc(100vh - 110px); overflow:auto; }
+  .rm-toc h2 { margin:0 0 6px; font-size:13px; color:var(--ink-soft); letter-spacing:.08em; }
+  .rm-toc ul { margin:0; padding-left:0; list-style:none; }
+  .rm-toc ul ul { padding-left:12px; margin:2px 0 6px; }
+  .rm-toc a { display:block; padding:3px 6px; border-radius:6px; font-size:13px; line-height:1.45; color:var(--ink-soft); }
+  .rm-toc a:hover { background:rgba(18,61,50,.08); color:var(--forest); }
+  .rm-article { border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.74); padding:26px 30px 40px; min-width:0; }
+  .rm-article h2 { margin:30px 0 12px; padding-top:8px; font-size:22px; border-top:2px solid rgba(18,61,50,.1); }
+  .rm-article h3 { margin:20px 0 8px; font-size:17px; }
+  .rm-article p, .rm-article li { font-size:14.5px; }
+  .rm-article code { font-family:var(--font-mono); font-size:.9em; background:rgba(18,61,50,.07); padding:2px 5px; border-radius:5px; }
+  .rm-article pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:10px; overflow:auto; }
+  .rm-article blockquote { margin:12px 0; padding:8px 14px; border-left:4px solid var(--forest); background:rgba(18,61,50,.06); border-radius:0 8px 8px 0; }
+  .rm-article .table-wrap { overflow-x:auto; margin:12px 0; }
+  .rm-article table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  .rm-article th, .rm-article td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; }
+  .rm-article th { background:rgba(18,61,50,.05); }
+  .rm-article img { max-width:100%; height:auto; display:block; margin:14px auto 22px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:zoom-in; }
+  .table-tools { margin:14px 0 4px; }
+  .table-filter { width:min(420px,100%); padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font:inherit; font-size:13px; }
+  .table-filter:focus { outline:2px solid rgba(18,61,50,.35); outline-offset:1px; }
+  tr.is-hidden { display:none; }
+  .lightbox { position:fixed; inset:0; z-index:200; display:none; place-items:center; background:rgba(8,20,16,.88); padding:22px; }
+  .lightbox.open { display:grid; }
+  .lightbox img { max-width:96vw; max-height:92vh; border-radius:10px; background:#fff; }
+  .lightbox-close { position:fixed; top:14px; right:18px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.16); color:#fff; font-size:20px; cursor:pointer; }
+  @media (max-width:960px) {
+    .rm-wrap { grid-template-columns:1fr; }
+    .rm-toc { position:static; max-height:none; }
+    .rm-article { padding:20px 16px 30px; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="返回学习笔记">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span><b>人工智能应用</b><small>学习笔记 · 项目实践</small></span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#projects">项目案例</a>
+        <a href="../index.html#amplicon">扩增子分析</a>
+        <a href="../skills/microeco-amplicon-analysis/SKILL.md">技能定义</a>
+        <a href="../skills/microeco-amplicon-analysis/REPRODUCTION_REPORT.html">离线版报告</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" style="min-height:auto;padding:54px 0 36px">
+      <div class="hero-inner" style="display:block;max-width:1240px;padding:0 24px">
+        <p class="eyebrow">AMPLICON ANALYSIS · REPRODUCIBILITY REPORT</p>
+        <h1 style="font-size:clamp(30px,4.4vw,46px)">microeco 扩增子分析<br><em>官方示例复现</em></h1>
+        <p class="hero-lead" style="margin:14px 0 18px;max-width:880px">
+          用 <code>microeco</code> 官方示例数据走完下游扩增子全流程：导入、预处理、标准化、多样性、差异丰度、环境关联、共现网络与机器学习，并与官方文档逐项量化比对。
+          本报告只证明<strong>方法与示例数据可复现</strong>，不能当作微藻培养 × 土壤阻酸剂试验的真实结论。
+        </p>
+        <dl class="hero-meta">
+          <div><dt>R</dt><dd>4.6.2</dd></div>
+          <div><dt>microeco</dt><dd>2.5.0</dd></div>
+          <div><dt>file2meco</dt><dd>0.9.1</dd></div>
+          <div><dt>执行步骤</dt><dd>Step2–15 · Step19–22</dd></div>
+          <div><dt>复现结论</dt><dd>数值级一致</dd></div>
+        </dl>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="button primary" href="#_4">查看与官方文档比对</a>
+          <a class="button secondary" href="../skills/microeco-amplicon-analysis/SKILL.md">查看技能定义</a>
+          <a class="button secondary" href="../skills/microeco-amplicon-analysis/results/README_复现报告.md">Markdown 报告</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1280px;margin:0 auto;padding:26px 24px 60px">
+      <div class="rm-wrap">
+        <div class="rm-toc" aria-label="报告目录">
+          <h2>目录</h2>
+<ul>
+<li><a href="#microeco">microeco 官方示例复现报告</a><ul>
+<li><a href="#_1">一、任务与边界</a></li>
+<li><a href="#_2">二、环境与数据</a></li>
+<li><a href="#_3">三、实际执行的流程</a><ul>
+<li><a href="#31-protocol-qiime-2-qza">3.1 官方 Protocol 示例数据（QIIME 2 qza）</a></li>
+<li><a href="#32">3.2 官方教程包内置数据</a></li>
+</ul>
+</li>
+<li><a href="#_4">四、与官方文档的比对</a><ul>
+<li><a href="#41-mt_rarefied-permanova">4.1 教程 mt_rarefied：α 多样性与 PERMANOVA</a></li>
+<li><a href="#42-lefse-filesres_lefsecsv">4.2 教程 LEfSe：与官方 Files/res_lefse.csv 比较</a></li>
+<li><a href="#43">4.3 图像与表格检查</a></li>
+</ul>
+</li>
+<li><a href="#_5">五、官方示例数据的证据支持结论</a><ul>
+<li><a href="#51-90-404">5.1 教程内置 90 × 404 数据集</a></li>
+<li><a href="#52-protocol">5.2 Protocol 示例数据（农业土壤/根际/内生菌数据）</a></li>
+</ul>
+</li>
+<li><a href="#_6">六、偏差、警告与限制</a></li>
+<li><a href="#_7">七、对真实微藻 × 土壤阻酸剂项目的应用</a></li>
+<li><a href="#_8">八、输出文件</a></li>
+<li><a href="#_9">九、关键图件预览</a><ul>
+<li><a href="#91">9.1 教程内置数据</a></li>
+<li><a href="#92-protocol">9.2 Protocol 示例数据</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+        <article class="rm-article" id="report">
+<h2 id="_1">一、任务与边界</h2>
+
+<p>本项目当前没有真实实验数据，因此本次使用 <code>microeco</code> 官方示例数据完成整套扩增子下游分析，并对官方文档结果进行比对。本轮输出只说明<strong>官方示例数据的结果和方法可复现性</strong>，不能当作你未来微藻培养 × 土壤阻酸剂试验的真实结论。</p>
+
+<h2 id="_2">二、环境与数据</h2>
+
+<ul>
+<li><strong>R</strong>：4.6.2</li>
+<li><strong>microeco</strong>：2.5.0（CRAN 二进制，满足官方 Protocol 的 <code>&gt;= 2.4.0</code> 要求）</li>
+<li><strong>file2meco</strong>：0.9.1（满足 <code>&gt;= 0.9.0</code> 要求）</li>
+<li><strong>Bioconductor</strong>：3.24</li>
+<li>官方教程与 Protocol 本地克隆位于技能目录 <code>C:/Users/lenovo/.codex/skills/microeco-amplicon-analysis/references/sources/</code>。</li>
+<li>本报告只把 <code>microeco</code> 作为下游扩增子分析工具；原始 FASTQ 的质控、去噪和 ASV 推断仍应由 QIIME 2/DADA2 完成。</li>
+</ul>
+
+<h2 id="_3">三、实际执行的流程</h2>
+
+<h3 id="31-protocol-qiime-2-qza">3.1 官方 Protocol 示例数据（QIIME 2 qza）</h3>
+
+<p>执行了官方 <code>microeco_protocol_v1</code> 的 <strong>Step2–Step15 和 Step19–Step22</strong>：</p>
+
+<ol>
+<li><code>qiime2meco()</code> 导入 QIIME 2 特征表、分类表、系统发育树和代表性序列；</li>
+<li><code>tidy_dataset()</code> 对齐样本与特征；</li>
+<li>去除线粒体/叶绿体，过滤低丰度特征，设置因子水平；</li>
+<li>运行 <code>rarefy</code>、<code>CLR</code>、<code>rclr</code>、<code>GMPR</code>、<code>CSS</code>、<code>TMM</code>、<code>RLE</code>、<code>TSS</code>、<code>DESeq2</code>、<code>Wrench</code> 等标准化；</li>
+<li>核心类群、Venn/交集、α 多样性、β 多样性、PERMANOVA、ANOSIM、PERMDISP；</li>
+<li>ASV/Genus 差异丰度分析、跨方法交集比较、环境因子关联；</li>
+<li>随机森林分类、多模型比较和 pH 回归。</li>
+</ol>
+
+<p>官方 Protocol 的 Step16–Step18 是可选的 SparseDOSSA2 模拟基准，不属于常规扩增子分析的必要步骤，本轮未纳入结论。</p>
+
+<h3 id="32">3.2 官方教程包内置数据</h3>
+
+<p>使用官方 <code>microeco</code> 包内置 <code>dataset</code>（90 样本 × 404 特征）及 <code>sample_info_16S</code>/<code>otu_table_16S</code>/<code>taxonomy_table_16S</code>/<code>phylo_tree_16S</code> 完成：</p>
+
+<ul>
+<li>组成柱状图；</li>
+<li>α 多样性及 Wilcoxon 检验；</li>
+<li>β 多样性 PCoA 与 PERMANOVA；</li>
+<li>LEfSe 差异类群；</li>
+<li>环境因子相关热图；</li>
+<li>Spearman 共现网络和模块属性。</li>
+</ul>
+
+<h2 id="_4">四、与官方文档的比对</h2>
+
+<h3 id="41-mt_rarefied-permanova">4.1 教程 <code>mt_rarefied</code>：α 多样性与 PERMANOVA</h3>
+
+<p>官方文档展示的数值来自 <code>docs/diversity-based-class.html</code>；本次运行使用相同的 <code>sample_info_16S</code>、<code>otu_table_16S</code>、<code>taxonomy_table_16S</code>、<code>phylo_tree_16S</code> 和 <code>rarefy_samples(sample.size = 10000)</code>。</p>
+
+<div class="table-tools"><input class="table-filter" type="search" placeholder="筛选表格行，例如：p = 0.001、PERMANOVA、Chao1" aria-label="筛选表格行"></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">官方文档</th>
+<th style="text-align: right;">本次运行</th>
+<th style="text-align: right;">相对差异</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CW Observed 均值</td>
+<td style="text-align: right;">2206</td>
+<td style="text-align: right;">2220.47</td>
+<td style="text-align: right;">0.66%</td>
+<td>基本一致</td>
+</tr>
+<tr>
+<td>CW Chao1 均值</td>
+<td style="text-align: right;">4329</td>
+<td style="text-align: right;">4380.52</td>
+<td style="text-align: right;">1.19%</td>
+<td>基本一致</td>
+</tr>
+<tr>
+<td>CW ACE 均值</td>
+<td style="text-align: right;">4518</td>
+<td style="text-align: right;">4587.64</td>
+<td style="text-align: right;">1.54%</td>
+<td>基本一致</td>
+</tr>
+<tr>
+<td>CW Shannon 均值</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">6.4050</td>
+<td style="text-align: right;">0.08%</td>
+<td>一致（两位小数）</td>
+</tr>
+<tr>
+<td>CW Simpson 均值</td>
+<td style="text-align: right;">0.9899</td>
+<td style="text-align: right;">0.98994</td>
+<td style="text-align: right;">0.0036%</td>
+<td>一致（四位小数）</td>
+</tr>
+<tr>
+<td>CW InvSimpson 均值</td>
+<td style="text-align: right;">203.4</td>
+<td style="text-align: right;">204.02</td>
+<td style="text-align: right;">0.30%</td>
+<td>基本一致</td>
+</tr>
+<tr>
+<td>PERMANOVA Group R²</td>
+<td style="text-align: right;">0.2066</td>
+<td style="text-align: right;">0.20588</td>
+<td style="text-align: right;">0.35%</td>
+<td>基本一致</td>
+</tr>
+<tr>
+<td>PERMANOVA Group F</td>
+<td style="text-align: right;">11.33</td>
+<td style="text-align: right;">11.2773</td>
+<td style="text-align: right;">0.47%</td>
+<td>基本一致</td>
+</tr>
+<tr>
+<td>成对 PERMANOVA IW vs CW F</td>
+<td style="text-align: right;">11.68</td>
+<td style="text-align: right;">11.6640</td>
+<td style="text-align: right;">0.14%</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>成对 PERMANOVA IW vs TW F</td>
+<td style="text-align: right;">10.76</td>
+<td style="text-align: right;">10.7147</td>
+<td style="text-align: right;">0.42%</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>成对 PERMANOVA CW vs TW F</td>
+<td style="text-align: right;">11.52</td>
+<td style="text-align: right;">11.4295</td>
+<td style="text-align: right;">0.79%</td>
+<td>一致</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>所有 PERMANOVA 的显著性均为 <code>p = 0.001</code>。差异主要来自 <code>microeco</code> 2.4.0/2.5.0 的随机抽样实现、R 4.6.2 的 RNG 环境和官方文档的四舍五入，不改变结果方向或显著性结论。完整数值见 <code>tables/tutorial_official_vs_observed_comparison.csv</code>。</p>
+
+<h3 id="42-lefse-filesres_lefsecsv">4.2 教程 LEfSe：与官方 <code>Files/res_lefse.csv</code> 比较</h3>
+
+<p>官方文件前 5 个 LEfSe 特征与本次运行前 5 个特征的<strong>集合完全一致</strong>：</p>
+
+<ul>
+<li><code>k__Bacteria|p__Proteobacteria</code></li>
+<li><code>k__Bacteria|p__Acidobacteria</code></li>
+<li><code>k__Bacteria|p__Acidobacteria|c__Acidobacteria</code></li>
+<li><code>k__Bacteria|p__Bacteroidetes</code></li>
+<li><code>k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria</code></li>
+</ul>
+
+<p>LDA 值差异约为 0.003，P 值处于同一数量级；本次结果中 Acidobacteria 与 Acidobacteria class 的先后顺序与官方文件略有交换。整体可判为<strong>结果层面复现</strong>，不是逐像素或逐小数位完全一致。官方文件见 <code>tutorial/Files/res_lefse.csv</code>，本次结果见 <code>tables/tutorial_mt_lefse_resdiff.csv</code>。</p>
+
+<h3 id="43">4.3 图像与表格检查</h3>
+
+<p>所有选定的 PNG 均已成功生成，尺寸和非白像素比例检查显示图像非空；网络图使用 <code>ggraph</code> 重新绘制并确认非空。完整协议输出共 230 余个结果文件/图件，已保留在项目工作目录中，摘要目录只复制了关键结果。</p>
+
+<h2 id="_5">五、官方示例数据的证据支持结论</h2>
+
+<h3 id="51-90-404">5.1 教程内置 90 × 404 数据集</h3>
+
+<ul>
+<li><strong>群落组成存在显著组间差异</strong>：Bray-Curtis PERMANOVA 的 Group 效应为 <code>R² = 0.233, F = 13.216, p = 0.001</code>。</li>
+<li><strong>α 多样性没有显著组间差异</strong>：Shannon 的三组 Wilcoxon 比较 FDR 调整后 <code>p = 0.467</code>（三个比较均不显著）。</li>
+<li><strong>存在多个差异类群</strong>：Genus 水平 LEfSe 保留 65 个显著类群；例如 <code>Clostridium sensu stricto 13</code>、<code>Thiobacillus</code>、<code>Sphingomonas</code> 等在不同组中富集（具体方向见 <code>tables/tutorial_diff_lefse_genus.csv</code>）。</li>
+<li><strong>环境关联显著但只能表述为关联</strong>：760 个“类群—环境因子”检验中，185 个原始 <code>p &lt; 0.05</code>，111 个 FDR 调整后 <code>&lt; 0.05</code>；最强关联包括 <code>Haliea</code> 与 Conductivity（r = 0.801）、<code>Candidatus Solibacter</code> 与 TN（r = 0.742）。</li>
+<li><strong>网络为探索性结果</strong>：Spearman 网络包含 139 个节点、447 条边、16 个模块，平均度 6.432、平均路径长度 2.062、聚类系数 0.540、密度 0.0466、模块度 0.613。该结果支持“群落共现结构可被重建”，不支持因果互动结论。</li>
+</ul>
+
+<h3 id="52-protocol">5.2 Protocol 示例数据（农业土壤/根际/内生菌数据）</h3>
+
+<ul>
+<li><strong>样本与预处理</strong>：90 个样本，导入后 33,079 个特征，过滤后 33,018 个特征；测序深度 26,801–193,925 reads/sample。</li>
+<li><strong>α 多样性</strong>：Shannon 均值 5.439，范围 1.563–7.241；Coverage 均值 0.986。</li>
+<li><strong>核心类群</strong>：Bulk soil 437 个、Rhizosphere 386 个、Endophyte 126 个（官方定义的 occurrence 50%、mean relative abundance 0.05%）。</li>
+<li><strong>β 多样性</strong>：根际样本的 Group 单因素 PERMANOVA <code>R² = 0.432, F = 3.650, p = 0.001</code>；双侧 PERMANOVA 中 Fertilization <code>R² = 0.310, p = 0.001</code>、Cropping <code>R² = 0.045, p = 0.034</code>、交互项 <code>R² = 0.077, p = 0.034</code>；PERMDISP <code>p = 0.734</code>，未发现离散度差异。</li>
+<li><strong>差异丰度存在明显方法依赖</strong>：Fertilization 三组 ASV 分析中，10 种方法的唯一显著 ASV 数为 78（ancombc2）到 408（GMPR+Wilcox）不等（ALDEx2_kw 312、ALDEx2_t 199、DESeq2 294、edgeR 262、linda 347、maaslin 267、metagenomeSeq 241、Wrench+Wilcox 390）；Genus 水平 LEfSe 为 71 个显著属，Wilcox 为 74 个，GLMM-beta 为 99 个。该结果支持“多方法对照、报告方法依赖”，不支持把单一方法的全部差异类群直接当作真实生物标志物。</li>
+<li><strong>环境关联</strong>：507 个差异类群—环境因子检验中，176 个 <code>p &lt; 0.05</code>，102 个 FDR 调整后 <code>&lt; 0.05</code>；最强关联包括 Rokubacteriales 与 PN（r = −0.806）、Armatimonadales 与 PN（r = 0.780）、Dokdonella 与 SOM（r = 0.753）。这些是关联，不是因果驱动。</li>
+<li><strong>机器学习</strong>：ASV 水平 Cropping 分类 Accuracy = 70.83%（Kappa 0.417）；Genus 水平 Cropping 为 58.33%（Kappa 0.167），Fertilization 为 91.67%（Kappa 0.875）；pH 回归 RMSE = 0.1512，R² = 0.5052，MAE = 0.1372。分类/回归表现只说明预测能力，不说明特征重要性是机制。</li>
+</ul>
+
+<h2 id="_6">六、偏差、警告与限制</h2>
+
+<ul>
+<li><strong>版本差异</strong>：克隆的 <code>microeco</code> 源码为 2.5.1，CRAN 运行版本为 2.5.0；官方教程 README 表示教程以 2.4.0 编写并一般兼容 2.5.0。数值与官方文档的微小差异与该版本/RNG 差异一致。</li>
+<li><strong>DESeq2/Wrench</strong>：标准化阶段出现 Cook's distance 和部分 NA 系数警告，属于官方示例数据本身的模型诊断，不应忽略；在真实项目中应检查异常样本。</li>
+<li><strong>maaslin3</strong>：首次三组 <code>maaslin</code> 运行时，Windows 临时 PNG 文件名过长导致 <code>png()</code> 失败；用短路径并设置 <code>plot_summary_plot = FALSE, plot_associations = FALSE</code> 后成功得到结果，分析数据和统计方法未改变。</li>
+<li><strong>GLMM-beta/LME</strong>：Step14 出现模型警告，说明部分属的混合模型拟合不稳定；这些结果应作为探索性结果，不能单独作为强结论。</li>
+<li><strong>Step16–Step18</strong>：SparseDOSSA2 模拟基准为可选模块，本轮未完成，不影响主流程结论。</li>
+<li><strong>图像检查</strong>：本环境无法使用图像查看工具逐张目视检查；已用 PNG 尺寸、文件存在性和非白像素统计检查图像非空，并以官方文档数值/表格做结果级比对。</li>
+</ul>
+
+<h2 id="_7">七、对真实微藻 × 土壤阻酸剂项目的应用</h2>
+
+<p>当前结果不能替代真实试验。待你提供真实的 16S/ITS 数据后，按同样流程应重点回答：</p>
+
+<ol>
+<li>阻酸剂是否改变 pH、交换性 Al 和微生物群落组成；</li>
+<li>微藻接种是否改变群落组成，且活藻与干生物质是否不同；</li>
+<li>阻酸剂 × 微藻交互项是否显著；</li>
+<li>是否存在剂量响应或时间持续性；</li>
+<li>哪些类群与 pH、交换性 Al、CEC、DOC、酶活等变量关联；</li>
+<li>机器学习能否基于群落预测处理或土壤指标，以及是否存在批次泄漏。</li>
+</ol>
+
+<p>只有真实设计中有独立重复、析因处理、适当的时间点和外部验证时，才能写“协同/拮抗”或“机制”结论；否则只能写“相关”“与……一致”或“提示”。</p>
+
+<h2 id="_8">八、输出文件</h2>
+
+<ul>
+<li><code>figures/</code>：教程与 Protocol 的关键可视化图件；</li>
+<li><code>tables/</code>：α 多样性、PERMANOVA、核心类群、差异丰度、环境相关和机器学习摘要；</li>
+<li><code>tables/tutorial_official_vs_observed_comparison.csv</code>：官方文档数值与本次结果的量化比对；</li>
+<li><code>tables/protocol_key_results.csv</code>：Protocol 示例数据的关键统计结果；</li>
+<li><code>tables/protocol_asv_diff_method_counts.csv</code>：不同差异丰度方法的显著 taxa 数；</li>
+<li><code>tables/protocol_ml_summary.csv</code>：机器学习性能摘要；</li>
+<li><code>sessionInfo.txt</code>、<code>package_versions.csv</code>：复现环境记录；</li>
+<li><code>run_manifest.csv</code>：执行步骤和状态。</li>
+</ul>
+
+<h2 id="_9">九、关键图件预览</h2>
+
+<h3 id="91">9.1 教程内置数据</h3>
+
+<p><img src="figures/tutorial_01_composition_phylum.png" alt="组成分析" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/tutorial_02_alpha_shannon_wilcox.png" alt="α 多样性" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/tutorial_03_beta_pcoa_bray.png" alt="β 多样性 PCoA" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/tutorial_04_diff_lefse.png" alt="LEfSe 差异类群" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/tutorial_05_env_correlation.png" alt="环境因子相关" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/tutorial_06_network_ggraph.png" alt="共现网络" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<h3 id="92-protocol">9.2 Protocol 示例数据</h3>
+
+<p><img src="figures/protocol_01_rarefaction.png" alt="稀释曲线" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_02_pcoa_bray.png" alt="PCoA" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_03_dbrda.png" alt="dbRDA" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_04_diff_lefse.png" alt="LEfSe" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_05_env_correlation.png" alt="环境相关" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_06_ml_asv_confusion.png" alt="ASV 分类混淆矩阵" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_07_ml_genus_fertilization_confusion.png" alt="属水平施肥分类混淆矩阵" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+
+<p><img src="figures/protocol_08_ml_ph_importance.png" alt="pH 回归特征重要性" class="zoomable" loading="lazy" tabindex="0" role="button" aria-label="点击放大"></p>
+  
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大查看图表">
+    <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+    <img src="" alt="放大后的图表">
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <b>从课堂到项目 · 人工智能应用学习笔记</b>
+      <p>microeco 扩增子分析复现 · GitHub Pages</p>
+    </div>
+    <nav aria-label="页脚导航">
+      <a href="../index.html">返回首页</a>
+      <a href="../index.html#amplicon">扩增子分析</a>
+      <a href="../skills/microeco-amplicon-analysis/SKILL.md">技能定义</a>
+      <a href="../skills/microeco-amplicon-analysis/REPRODUCTION_REPORT.html">离线版报告</a>
+    </nav>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

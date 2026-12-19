@@ -27,6 +27,7 @@
         <a href="#projects">项目案例</a>
         <a href="#research">研究方向</a>
         <a href="#assignment">作业</a>
+        <a href="amplicon/">扩增子复现</a>
         <a href="research/">研究主页</a>
         <a href="game/">小岛游戏</a>
       </nav>
@@ -96,6 +97,7 @@
           <a href="#rag-agent">04 · RAG 与智能体</a>
           <a href="#projects">05 · 项目案例</a>
           <a href="#research">06 · 科研应用</a>
+          <a href="#amplicon">06B · 扩增子复现</a>
           <a href="#responsible">07 · 评估与伦理</a>
           <a href="#assignment">08 · 课程作业</a>
         </nav>
@@ -549,6 +551,62 @@
           </div>
         </section>
 
+
+        <section class="chapter" id="amplicon">
+          <header class="chapter-head">
+            <span class="chapter-no">06B</span>
+            <div>
+              <p class="chapter-kicker">AMPLICON ANALYSIS · SKILL IN PRACTICE</p>
+              <h2>把方法技能跑起来：microeco 扩增子分析复现</h2>
+              <p>技能不只是文字说明。这里把“技能定义 → 执行代码 → 运行记录 → 结果表 → 在线报告”整套留在仓库里，任何人都能顺着同一条路径复现。</p>
+            </div>
+          </header>
+
+          <div class="project-cases">
+            <article class="project-case">
+              <div class="project-top">
+                <span>SKILL</span>
+                <b>microeco-amplicon-analysis</b>
+              </div>
+              <p>面向 16S/ITS 扩增子数据的下游分析技能：任务目标、输入数据规范、分析与绘图步骤、质量检查标准和输出格式都写在 <code>SKILL.md</code> 里，并附官方文档本地副本作为唯一事实来源。</p>
+              <ul>
+                <li><b>任务目标：</b>从特征表、分类表、样本表和元数据出发，完成多样性、差异丰度、环境关联、网络与机器学习分析。</li>
+                <li><b>输入规范：</b>QIIME 2 <code>.qza</code> 或 ASV/OTU 表 + 分类 + 样本元数据；缺元数据时先补设计表。</li>
+                <li><b>质量检查：</b>测序深度、随机抽样可复现、方法依赖、FDR 校正、显著性只写关联。</li>
+                <li><b>输出格式：</b>每个主图配套 CSV 数据、R 会话版本、可复现脚本与 Markdown 报告。</li>
+              </ul>
+              <div class="project-links">
+                <a href="amplicon/">在线复现报告 <span>→</span></a>
+                <a href="skills/microeco-amplicon-analysis/SKILL.md">SKILL.md <span>↗</span></a>
+                <a href="skills/microeco-amplicon-analysis/REPRODUCTION_REPORT.html">离线 HTML 报告 <span>↗</span></a>
+              </div>
+            </article>
+
+            <article class="project-case featured">
+              <div class="project-top">
+                <span>RUN</span>
+                <b>官方示例：结果级复现</b>
+              </div>
+              <p>用 <code>microeco_protocol_v1</code> 与教程内置数据实际运行 Step2–15、Step19–22，并与官方文档逐项比对：α 多样性、PERMANOVA、LEfSe、差异丰度方法和机器学习性能。</p>
+              <ul>
+                <li><b>环境：</b>R 4.6.2 · microeco 2.5.0 · file2meco 0.9.1 · Bioconductor 3.24。</li>
+                <li><b>比对：</b>CW Observed 2206 → 2220.47（0.66%）、Chao1 4329 → 4380.52（1.19%）、PERMANOVA R² 0.2066 → 0.20588（0.35%），显著性方向不变。</li>
+                <li><b>提醒：</b>差异丰度结果高度依赖方法（78–408 个显著 ASV）；关联不等于因果。</li>
+              </ul>
+              <div class="project-links">
+                <a href="amplicon/">查看在线报告与图表 <span>→</span></a>
+                <a href="skills/microeco-amplicon-analysis/results/README_复现报告.md">Markdown 报告 <span>↗</span></a>
+                <a href="skills/microeco-amplicon-analysis/records/run_manifest.csv">运行记录 <span>↗</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="project-takeaway">
+            <span>复盘结论</span>
+            <p>技能 + 代码 + 记录 + 报告四件套一起进仓库，才叫“可复现”。对真实实验数据，同一套流程可以直接迁移；但当前结果只说明官方示例的方法可复现，不能当作微藻 × 土壤阻酸剂试验的结论。</p>
+          </div>
+        </section>
+
         <section class="chapter" id="responsible">
           <header class="chapter-head">
             <span class="chapter-no">07</span>
@@ -657,6 +715,7 @@
       <a href="#top">返回顶部</a>
       <a href="https://github.com/awww1233/ai-application-research-journal" target="_blank" rel="noopener">GitHub</a>
       <a href="research/">研究主页</a>
+      <a href="amplicon/">扩增子复现</a>
       <a href="game/">小岛游戏</a>
     </nav>
   </footer>

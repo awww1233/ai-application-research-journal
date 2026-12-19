@@ -9,6 +9,7 @@
 - 3D 海上田园游戏：<https://awww1233.github.io/microalgae-soil-research/game/>
 - AI 笔记站内研究主页：<https://awww1233.github.io/ai-application-research-journal/research/>
 - AI 笔记站内游戏页面：<https://awww1233.github.io/ai-application-research-journal/game/>
+- 扩增子分析在线复现报告：<https://awww1233.github.io/ai-application-research-journal/amplicon/>
 
 原始外部链接也保存在 [LINKS.md](LINKS.md) 中，并可从笔记网站的“项目案例”和“链接存档”区域打开。
 
@@ -23,8 +24,11 @@ ai-application-research-journal/
 │   └── ai-application-course-notes.md          # 完整课堂知识框架与学习记录
 ├── research/                                   # 并入笔记站的完整研究主页副本
 ├── game/                                       # 并入笔记站的可玩 3D 游戏副本
-└── assignments/
-    └── ai-application-course-assignment.md     # 可直接提交的课程作业
+├── assignments/
+│   └── ai-application-course-assignment.md     # 可直接提交的课程作业
+├── amplicon/                                   # microeco 扩增子分析在线复现报告
+├── skills/microeco-amplicon-analysis/          # 自定义技能：定义、代码、记录、结果
+└── inputs/                                     # 本次任务的原始需求
 ```
 
 ## 学习主题
@@ -66,3 +70,14 @@ GitHub Pages 使用 `main` 分支根目录部署。
 ## 作者
 
 资源利用与环境方向研究生 · GitHub: [@awww1233](https://github.com/awww1233)
+
+
+## 扩增子分析技能（microeco-amplicon-analysis）
+
+- 技能定义：`skills/microeco-amplicon-analysis/SKILL.md`
+- 在线报告：<https://awww1233.github.io/ai-application-research-journal/amplicon/>
+- 离线报告：`skills/microeco-amplicon-analysis/REPRODUCTION_REPORT.html`
+- 执行代码：`skills/microeco-amplicon-analysis/code/`
+- 运行记录：`skills/microeco-amplicon-analysis/records/`
+- 结果表与图：`skills/microeco-amplicon-analysis/results/`
+- 官方来源：`microeco_tutorial`、`microeco_protocol_v1`、`microeco`、`file2meco` 四个官方仓库的本地克隆（`references/sources/`）

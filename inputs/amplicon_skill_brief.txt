@@ -1,0 +1,16 @@
+# 本次任务需求（原文）
+
+现在需要你把过程渲染成hmtl方便查看，现在需要你将刚刚建立的SKILL：在项目仓库中创建自定义 SKILL（例如 skills/<skill-name>/SKILL.md、.agent/skills/<skill-name>/SKILL.md 或 .claude/skills/<skill-name>/SKILL.md），明确定义任务目标、输入数据规范、分析与绘图步骤、质量检查标准及输出格式。
+使用你创建的 SKILL 驱动 AI 完成数据预处理、定量分析、图表绘制与结果解读，并在仓库中保留自建 SKILL 定义文件、分析代码/示例数据或工作流调用记录。
+发布到 GitHub Pages：将分析报告与可视化结果整理为网页并部署到 GitHub Pages，确保教师和同学能够在线浏览与交互查看。
+
+# 需求 → 交付对照
+
+| 需求 | 交付位置 |
+|---|---|
+| 自定义 SKILL 定义（目标、输入规范、步骤、QC、输出格式） | `skills/microeco-amplicon-analysis/SKILL.md` |
+| 用 SKILL 驱动数据预处理、定量分析、绘图、解读 | `code/`（实际运行的 R 脚本）、`results/`（表与图） |
+| 保留分析代码 / 示例数据 / 工作流调用记录 | `code/`、`records/run_manifest.csv`、`records/package_versions.csv`、`records/sessionInfo.txt` |
+| 报告与可视化整理为网页 | `../amplicon/index.html`（在线，可筛选表格、点击放大图） |
+| 离线可查看的 HTML | `REPRODUCTION_REPORT.html`（图片内嵌，单文件） |
+| 部署到 GitHub Pages | 推送到 `awww1233/ai-application-research-journal` 的 `main` 分支 |
